@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CandleLike - โรงงานผลิตเทียนหอมและถุงหอม</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons for minimalist icons -->
+     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Custom styles for typography and theme */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #FDFBF8; /* Warm off-white background */
+            color: #4A4A4A; /* Soft black for text */
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+            padding-bottom: 8px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1.5px;
+            display: block;
+            margin-top: 5px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #B99C6B; /* Gold accent color */
+            transition: width 0.4s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #B99C6B;
+        }
+        .btn-primary {
+            background-color: #8A6F4A; /* Muted gold/brown */
+            color: #FFFFFF;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #6b5639;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            border: 1px solid #8A6F4A;
+            color: #8A6F4A;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background-color: #8A6F4A;
+            color: #FFFFFF;
+        }
+        .section {
+            display: none; /* Hide all sections by default */
+        }
+        .section.active {
+            display: block; /* Show only the active section */
+        }
+        .fade-in {
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom class for card hover effect */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+        }
+        /* Tab styles */
+        .tab-button {
+            transition: all 0.3s;
+        }
+        .tab-button.active {
+            color: #8A6F4A;
+            border-color: #8A6F4A;
+            background-color: #f3efe9;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        /* Filter button styles */
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background-color: #8A6F4A;
+            color: #FFFFFF;
+        }
+        .client-banner {
+            position: relative;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            align-items: flex-end;
+            transition: transform 0.4s ease;
+        }
+        .client-banner:hover {
+            transform: scale(1.03);
+        }
+        .client-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.1));
+            z-index: 1;
+        }
+        .client-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+    /* CSS สำหรับ Timeline */
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background-color: #e5e7eb; /* สีเทาอ่อน */
+    }
+    .timeline-item {
+        position: relative;
+        width: 100%;
+        padding-left: calc(50% + 40px);
+        padding-right: 40px;
+        margin-bottom: 50px;
+    }
+    .timeline-item:nth-child(even) {
+        padding-left: 40px;
+        padding-right: calc(50% + 40px);
+        text-align: right;
+    }
+    /* --- ส่วนที่แก้ไข --- */
+    .timeline-icon {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 128px; /* 8rem */
+        height: 128px;
+        border-radius: 9999px; /* full circle */
+        background-color: #8A6F4A; /* เปลี่ยนสีพื้นหลังเป็นสีน้ำตาลทอง */
+        border: 6px solid white;
+        box-shadow: 0 0 0 4px #8A6F4A;
+        z-index: 10;
+        /* --- เพิ่ม 3 บรรทัดนี้เพื่อจัดไอคอนให้อยู่กลาง --- */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .timeline-item:nth-child(even) .timeline-content {
+        align-items: flex-end;
+    }
+    /* --- FAQ Styles --- */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+        }
+        .faq-item .faq-toggle {
+            transition: transform 0.3s ease-in-out;
+        }
+
+    </style>
+    
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 bg-white/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- LOGO HERE -->
+            <a href="#home">
+                <img src="assets/img/Home/logo file png.png" alt="CandleLike Logo" class="h-8 md:h-10">
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-10">
+                <a href="#home" class="nav-link active">หน้าแรก</a>
+                <a href="#services" class="nav-link">บริการของเรา</a>
+                <a href="#process" class="nav-link">ขั้นตอนการสั่งผลิต</a>
+                <a href="#about" class="nav-link">เกี่ยวกับเรา</a>
+                <a href="#portfolio" class="nav-link">ผลงาน</a>
+                <a href="#blog" class="nav-link">บทความ</a>
+            </nav>
+            <a href="#contact" class="hidden md:inline-block px-6 py-2 rounded-full btn-primary font-semibold">ติดต่อเรา</a>
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4">
+            <a href="#home" class="block py-2 text-center nav-link-mobile">หน้าแรก</a>
+            <a href="#services" class="block py-2 text-center nav-link-mobile">บริการของเรา</a>
+            <a href="#process" class="block py-2 text-center nav-link-mobile">ขั้นตอนการสั่งผลิต</a>
+            <a href="#about" class="block py-2 text-center nav-link-mobile">เกี่ยวกับเรา</a>
+            <a href="#portfolio" class="block py-2 text-center nav-link-mobile">ผลงาน</a>
+            <a href="#blog" class="block py-2 text-center nav-link-mobile">บทความ</a>
+            <a href="#contact" class="block mt-4 text-center px-6 py-2 rounded-full btn-primary font-semibold">ติดต่อเรา</a>
+        </div>
+    </header>
+
+    <main>
+    <!-- Section: หน้าแรก (Homepage) -->
+    <section id="home" class="section active fade-in">
+        <!-- Hero Section -->
+        <div class="relative h-screen min-h-[700px]">
+            <!-- Background & Overlay -->
+            <div class="absolute inset-0 bg-black/50">
+                <img src="assets/img/Home/Home_2.jpg" class="w-full h-full object-cover mix-blend-overlay">
+            </div>
+
+            <!-- Content Container -->
+            <div class="relative h-full flex items-center">
+                <div class="relative w-full px-6 md:px-16 lg:px-24">
+                    <div class="grid md:grid-cols-2">
+                        <div class="text-left">
+                            <h1 class="text-9xl lg:text-12xl font-bold font-display leading-tight text-gray-800">
+                                Your Scent,<br>Our Craft
+                            </h1>
+
+                            <p class="mt-15 text-3xl text-gray-600 font-medium max-w-xl">
+                                โรงงานผลิตเทียนหอมและถุงหอมตามแบบคุณ
+                            </p>
+
+                            <div class="mt-8 flex flex-wrap justify-start gap-4">
+                                <a href="#services" class="bg-[#8A6F4A] text-white hover:bg-opacity-90 px-8 py-3 rounded-lg font-semibold transition duration-300">
+                                    ดูบริการของเรา
+                                </a>
+                                <a href="#contact" class="border border-[#8A6F4A] text-[#8A6F4A] hover:bg-[#8A6F4A] hover:text-white px-8 py-3 rounded-lg font-semibold transition duration-300">
+                                    ปรึกษาผู้เชี่ยวชาญ
+                                </a>
+                            </div>
+
+                            <div class="mt-12 flex justify-start space-x-8 text-gray-800">
+                                <div class="text-center">
+                                    <p class="text-4xl font-bold font-display">10+</p>
+                                    <p class="text-base tracking-wider uppercase text-gray-500">ปีแห่งประสบการณ์</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-4xl font-bold font-display">100+</p>
+                                    <p class="text-base tracking-wider uppercase text-gray-500">กลิ่นหอมให้เลือก</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-4xl font-bold font-display"><i class="fas fa-check"></i></p>
+                                    <p class="text-base tracking-wider uppercase text-gray-500">บริการครบวงจร</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-0 left-0 w-full z-10">
+                <div class="container mx-auto">
+                    <div class="grid md:grid-cols-3">
+                        <div class="bg-[#f3efe9] p-6 flex items-center gap-4">
+                            <i class="fas fa-award fa-2x text-[#8A6F4A]"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">วัตถุดิบพรีเมียม</h4>
+                                <p class="text-sm text-gray-600">คัดสรรเพื่อคุณภาพที่ดีที่สุด</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#e8e0d9] p-6 flex items-center gap-4">
+                            <i class="fas fa-flask fa-2x text-[#8A6F4A]"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">ออกแบบกลิ่นเฉพาะตัว</h4>
+                                <p class="text-sm text-gray-600">สร้าง Signature Scent กับผู้เชี่ยวชาญ</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#8A6F4A] text-white p-6 flex items-center gap-4">
+                            <i class="fas fa-box-open fa-2x"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">บริการครบวงจร</h4>
+                                <p class="text-sm opacity-90">ตั้งแต่ผลิตจนถึงแพ็กเกจจิ้ง</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+            <!-- 2. Services Overview (UPDATED) -->
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="grid md:grid-cols-2 gap-16 items-center mb-20">
+                        <div>
+                            <img src="assets/img/service/service_1.jpg" alt="รับผลิตเทียนหอม" class="rounded-lg shadow-xl w-full">
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h2 class="text-4xl font-display font-semibold">รับผลิตเทียนหอม</h2>
+                            <p class="mt-4 text-gray-600">ให้เราเป็นส่วนหนึ่งในการสร้างเรื่องราวให้แบรนด์ของคุณผ่านกลิ่นหอม กับบริการผลิตเทียนหอมพรีเมียมจากไขถั่วเหลืองธรรมชาติ ที่คุณสามารถออกแบบกลิ่นที่เป็นเอกลักษณ์เฉพาะตัว เพื่อสร้างการจดจำและส่งมอบประสบการณ์สุดพิเศษให้กับลูกค้าคนสำคัญ</p>
+                            <a href="#services" id="goToCandlesTab" class="mt-6 inline-block btn-secondary px-8 py-3 rounded-full">ดูรายละเอียดบริการ</a>
+                        </div>
+                    </div>
+                     <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div class="md:order-last">
+                            <img src="assets/img/service/service_2.jpg" alt="รับผลิตถุงหอม" class="rounded-lg shadow-xl w-full">
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h2 class="text-4xl font-display font-semibold">รับผลิตถุงหอม</h2>
+                            <p class="mt-4 text-gray-600">ให้ทุกพื้นที่มีแต่ความหอมสดชื่น กับบริการออกแบบและผลิตถุงหอมในสไตล์ของคุณ บรรจุด้วยเม็ดหอมจากธรรมชาติที่ให้กลิ่นหอมฟุ้งและยาวนาน เหมาะสำหรับสร้างบรรยากาศที่ดีในบ้าน ที่ทำงาน หรือในรถยนต์ พร้อมเป็นตัวแทนความใส่ใจจากแบรนด์ของคุณ</p>
+                            <a href="#services" id="goToSachetsTab" class="mt-6 inline-block btn-secondary px-8 py-3 rounded-full">ดูรายละเอียดบริการ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Why Choose Us -->
+            <div class="py-20 bg-white">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-4xl font-display font-semibold">ทำไมต้องเลือก CandleLike</h2>
+                    <div class="grid md:grid-cols-3 gap-12 mt-12">
+                        <div class="flex flex-col items-center p-6">
+                            <div class="bg-[#e8e0d9] p-4 rounded-full">
+                                <i data-feather="edit" class="text-[#8A6F4A] w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-display mt-5">ปรุงกลิ่นเอกลักษณ์ได้เอง</h3>
+                            <p class="mt-2 text-gray-500">ลูกค้าสามารถมาที่โชว์รูมเพื่อสร้างกลิ่นเฉพาะของตัวเองกับผู้เชี่ยวชาญของเรา</p>
+                        </div>
+                        <div class="flex flex-col items-center p-6">
+                             <div class="bg-[#e8e0d9] p-4 rounded-full">
+                                <i data-feather="award" class="text-[#8A6F4A] w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-display mt-5">ประสบการณ์กว่า 10 ปี</h3>
+                            <p class="mt-2 text-gray-500">เราชำนาญด้านการผลิตเทียนหอมและเครื่องหอมตั้งแต่ปี 2554</p>
+                        </div>
+                        <div class="flex flex-col items-center p-6">
+                             <div class="bg-[#e8e0d9] p-4 rounded-full">
+                                <i data-feather="check-circle" class="text-[#8A6F4A] w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-display mt-5">คุณภาพมั่นใจโดยทีม R&D</h3>
+                            <p class="mt-2 text-gray-500">มีทีมวิจัยและพัฒนาผลิตภัณฑ์เพื่อให้ได้สินค้าคุณภาพสูงสุด จุดนี้จะช่วยสร้างความแตกต่างและคุณค่าเสนอขาย (Valua Proposition) ที่แข็งแรงให้กับผู้เข้าชม </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NEW: Trusted by Brands (UPDATED) -->
+            <div class="py-16 bg-white">
+                <div class="container mx-auto px-6">
+                    <h3 class="text-center text-gray-500 font-semibold tracking-widest uppercase">แบรนด์ชั้นนำที่ไว้วางใจ</h3>
+                    <div class="mt-10 flex justify-center">
+                        <img src="assets/logocustermer-removebg-preview.png" alt="Brand Logos" class="max-w-full h-auto">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Customer Groups (REDESIGNED with Modal Functionality) -->
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-display font-semibold uppercase">Our Clients</h2>
+                        <p class="mt-2 text-gray-600">เราพร้อมให้บริการลูกค้าทุกกลุ่มตามความต้องการ</p>
+                    </div>
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Large Banner -->
+                        <div class="lg:col-span-2 h-[524px] client-banner">
+                            <img src="assets/img/clients/clients_1.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Corporate Gifts" onerror="this.onerror=null;this.src='https://placehold.co/1200x524/a1a1aa/FFFFFF?text=Corporate+Gifts';">
+                            <div class="client-content">
+                                <h3 class="text-3xl font-display">Corporate Gifts / สำหรับองค์กร</h3>
+                                <p class="mt-2 max-w-md">บริการ OEM สำหรับองค์กรที่ต้องการของขวัญลูกค้าสุดประทับใจ</p>
+                                <button data-modal-target="corporate" class="mt-4 inline-block bg-white/90 hover:bg-white text-gray-800 font-semibold py-2 px-5 rounded-full text-sm transition-colors">ดูตัวอย่างสินค้า</button>
+                            </div>
+                        </div>
+                        <!-- Small Banners -->
+                        <div class="lg:col-span-1 flex flex-col gap-8">
+                            <div class="h-[250px] client-banner">
+                                <img src="assets/img/clients/clients_2.jpg" class="absolute inset-0 w-full h-full object-cover" alt="For Brand Starters" onerror="this.onerror=null;this.src='https://placehold.co/600x250/a1a1aa/FFFFFF?text=Brand+Starters';">
+                                <div class="client-content">
+                                    <h3 class="text-2xl font-display">For Brand Starters</h3>
+                                    <p class="mt-1">สานฝันเจ้าของแบรนด์ ด้วยขั้นต่ำที่เข้าถึงได้</p>
+                                    <button data-modal-target="starters" class="mt-3 inline-block bg-white/90 hover:bg-white text-gray-800 font-semibold py-2 px-4 rounded-full text-sm transition-colors">ดูตัวอย่างสินค้า</button>
+                                </div>
+                            </div>
+                            <div class="h-[250px] client-banner">
+                                <img src="assets/img/clients/clients_3.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Wedding & Events" onerror="this.onerror=null;this.src='https://placehold.co/600x250/a1a1aa/FFFFFF?text=Wedding+%26+Events';">
+                                <div class="client-content">
+                                    <h3 class="text-2xl font-display">Wedding & Events</h3>
+                                    <p class="mt-1">ของชำร่วยกลิ่นหอมเฉพาะที่น่าจดจำ</p>
+                                    <button data-modal-target="wedding" class="mt-3 inline-block bg-white/90 hover:bg-white text-gray-800 font-semibold py-2 px-4 rounded-full text-sm transition-colors">ดูตัวอย่างสินค้า</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Products Modal -->
+            <div id="samples-modal" class="modal-enter hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
+                <!-- Modal Content -->
+                <div id="modal-content" class="modal-content-enter bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative transition-transform duration-300">
+                    <div class="p-6 md:p-8">
+                        <!-- Close Button -->
+                        <button id="modal-close-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 z-10">
+                            <i data-feather="x" class="w-8 h-8"></i>
+                        </button>
+                        
+                        <h2 id="modal-title" class="text-3xl font-display font-semibold mb-6 text-center text-gray-800"></h2>
+                        
+                        <!-- Image Grid -->
+                        <div id="modal-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                            <!-- Dynamic content will be injected here by JavaScript -->
+                        </div>
+                        
+                        <div class="text-center mt-8">
+                            <a href="#contact" class="inline-block bg-[#8A6F4A] text-white hover:bg-opacity-90 px-8 py-3 rounded-full font-semibold transition duration-300">ปรึกษาเพื่อสร้างแบรนด์ของคุณ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Testimonials -->
+            <div class="py-20 bg-white">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-4xl font-display font-semibold">คำชมจากลูกค้า</h2>
+                    <div class="max-w-3xl mx-auto mt-10">
+                        <div class="bg-[#FDFBF8] p-8 rounded-lg">
+                            <i data-feather="message-circle" class="w-10 h-10 mx-auto text-gray-300 mb-4"></i>
+                            <p class="text-xl italic text-gray-700">“ประทับใจที่ได้ทำงานร่วมกับทีมงานมืออาชีพค่ะ ช่วยพัฒนาตั้งแต่ไอเดียจนได้กลิ่น Signature Scent ที่เป็นเอกลักษณ์ของแบรนด์เราจริงๆ คุณภาพเทียนหอมก็ยอดเยี่ยม ลูกค้าของเราแฮปปี้มากค่ะ”</p>
+                            <p class="mt-6 font-semibold text-gray-800">- คุณสมหญิง, เจ้าของแบรนด์ Aura Scent -</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Contact Teaser -->
+            <div class="bg-[#e8e0d9]">
+                <div class="container mx-auto px-6 py-16 text-center">
+                    <h2 class="text-3xl md:text-4xl font-display font-semibold text-gray-800">พร้อมเริ่มสร้างแบรนด์เทียนหอมของคุณหรือยัง?</h2>
+                    <p class="mt-3 text-gray-600">ติดต่อเราเพื่อรับคำปรึกษาและใบเสนอราคาได้เลยวันนี้</p>
+                    <a href="#contact" class="mt-6 inline-block btn-primary px-10 py-3 rounded-full text-lg font-semibold">สอบถามเพิ่มเติม</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section: บริการของเรา (Our Services) - UPDATED -->
+        <section id="services" class="section fade-in py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h1 class="text-5xl font-display font-bold">บริการของเรา</h1>
+                    <p class="mt-4 text-lg text-gray-600">เลือกชมรายละเอียดบริการผลิตเทียนหอมและถุงหอมของเรา</p>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="flex justify-center border-b border-gray-200 mb-12">
+                    <button data-tab="candles" class="tab-button active text-xl font-display px-8 py-4 border-b-2">เทียนหอม</button>
+                    <button data-tab="sachets" class="tab-button text-xl font-display px-8 py-4 border-b-2 border-transparent">ถุงหอม</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div>
+                    <!-- Candle Service Content -->
+                    <div id="candles" class="tab-content active">
+                        <div class="max-w-6xl mx-auto space-y-24">
+
+                            <!-- Intro -->
+                            <div class="text-center fade-in">
+                                <h2 class="text-4xl md:text-5xl font-display font-semibold mb-4 text-gray-800">บริการรับผลิตเทียนหอม</h2>
+                                <p class="text-lg text-gray-600 max-w-3xl mx-auto">สร้างแบรนด์เทียนหอมในฝันของคุณให้เป็นจริงกับเรา ที่ CandleLike เราใส่ใจทุกรายละเอียด ตั้งแต่การเลือกวัตถุดิบไปจนถึงการออกแบบ เพื่อให้คุณได้ผลิตภัณฑ์ที่มีคุณภาพและเป็นเอกลักษณ์ไม่เหมือนใคร</p>
+                            </div>
+
+                            <!-- Core Features Grid -->
+                            <div class="grid md:grid-cols-3 gap-10 text-center">
+                                <div class="hover-card bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+                                    <div class="mx-auto bg-[#f3efe9] rounded-full w-20 h-20 flex items-center justify-center mb-4"><i data-feather="box" class="w-10 h-10 text-[#8A6F4A]"></i></div>
+                                    <h3 class="text-2xl font-display font-semibold mb-2">วัตถุดิบพรีเมียม</h3>
+                                    <p class="text-gray-500">เลือกสรรเนื้อแว็กซ์คุณภาพสูงระหว่าง Soy Wax ธรรมชาติ หรือ Paraffin Wax เกรดดีเยี่ยม</p>
+                                </div>
+                                <div class="hover-card bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+                                    <div class="mx-auto bg-[#f3efe9] rounded-full w-20 h-20 flex items-center justify-center mb-4"><i data-feather="edit" class="w-10 h-10 text-[#8A6F4A]"></i></div>
+                                    <h3 class="text-2xl font-display font-semibold mb-2">กลิ่นหอมเฉพาะตัว</h3>
+                                    <p class="text-gray-500">ปรุง Signature Scent ของคุณเองจากหัวน้ำหอมนำเข้ากว่า 100+ กลิ่นกับผู้เชี่ยวชาญ</p>
+                                </div>
+                                <div class="hover-card bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+                                    <div class="mx-auto bg-[#f3efe9] rounded-full w-20 h-20 flex items-center justify-center mb-4"><i data-feather="package" class="w-10 h-10 text-[#8A6F4A]"></i></div>
+                                    <h3 class="text-2xl font-display font-semibold mb-2">ออกแบบครบวงจร</h3>
+                                    <p class="text-gray-500">บริการออกแบบภาชนะ สติกเกอร์ และกล่องบรรจุภัณฑ์ให้สวยงามตรงใจ</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Detailed Features Section -->
+                            <div class="space-y-16">
+                                <!-- Packaging -->
+                                <div class="grid md:grid-cols-2 gap-12 items-center">
+                                    <img src="assets/img/service/service_p.jpg" alt="รูปแบบบรรจุภัณฑ์เทียนหอม เช่น แก้วใส กระปุก และกล่อง" class="rounded-lg shadow-xl w-full">
+                                    <div>
+                                        <h3 class="text-3xl font-display font-semibold mb-4">รูปแบบบรรจุภัณฑ์ (Packaging)</h3>
+                                        <p class="text-gray-600 mb-4">เรารับผลิตเทียนในภาชนะ (Container Candles) เท่านั้น เพื่อควบคุมคุณภาพการใช้งานให้ดีที่สุด</p>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>ภาชนะหลากหลาย:</strong> เลือกได้ทั้งแก้วใส, กระปุกแก้วฝาปิด, หรือกระปุกอะลูมิเนียม</span></li>
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>ยืดหยุ่นสำหรับคุณ:</strong> สามารถนำภาชนะมาเอง หรือเลือกใช้แบบมาตรฐานจากเรา</span></li>
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>บริการครบจบ:</strong> รับทำสติกเกอร์โลโก้และออกแบบกล่องสวยงาม</span></li>
+                                        </ul>
+                                        
+                                    </div>
+                                </div>
+
+                                <!-- Scent Customization -->
+                                <div class="grid md:grid-cols-2 gap-12 items-center">
+                                    <div class="md:order-last">
+                                        <img src="assets/img/service/service_4.jpg" alt="การปรับแต่งกลิ่นเทียนหอม เช่น ขวดน้ำหอมและวัตถุดิบต่างๆ" class="rounded-lg shadow-xl w-full">
+                                    </div>
+                                    <div>
+                                        <h3 class="text-3xl font-display font-semibold mb-4">การปรับแต่งกลิ่น (Signature Scent)</h3>
+                                        <p class="text-gray-600 mb-4">สร้างความพิเศษให้แบรนด์ของคุณด้วยกลิ่นที่ไม่เหมือนใคร คือหัวใจของบริการเรา</p>
+                                         <ul class="space-y-3">
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>คลังน้ำหอมคุณภาพ:</strong> เรามีหัวน้ำหอมนำเข้าเกรดพรีเมียมจากโรงงานชั้นนำ</span></li>
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>ทดลองกลิ่นที่โชว์รูม:</strong> นัดหมายล่วงหน้าเพื่อเข้ามาปรุงกลิ่นกับทีมงานของเรา</span></li>
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>บริการส่งตัวอย่าง:</strong> หากไม่สะดวกเดินทาง เรามีบริการจัดส่งตัวอย่างกลิ่นให้เลือก</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- NEW: Packaging Styles Section (UPDATED with All Expandable Cards) -->
+                            <div class="pt-16">
+                                <div class="text-center mb-12">
+                                    <h2 class="text-4xl font-display font-semibold">รูปแบบบรรจุภัณฑ์เทียนหอม</h2>
+                                    <p class="mt-2 text-gray-600">เลือกภาชนะที่เหมาะกับสไตล์ของแบรนด์คุณ (คลิกที่การ์ดเพื่อดูรายละเอียด)</p>
+                                </div>
+                                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+                                    
+                                    <!-- Card 1: Glass Jars (Expandable) -->
+                                    <div class="expandable-card hover-card bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center flex flex-col h-full">
+                                        <img src="assets/img/service/Glass/glass1.png" alt="ตัวเลือกขนาดแก้วเทียนหอม" class="rounded-md w-full h-46 object-cover mb-4">
+                                        <div class="flex-grow">
+                                            <h3 class="text-2xl font-display font-semibold">ขนาดแก้ว</h3>
+                                            <p class="text-gray-500 mt-2">สัดส่วนที่สมบูรณ์แบบ ให้ความรู้สึกหรูหรา<br>ในทุกมิติ</p>
+                                        </div>
+                                        <!-- Hidden Details Section -->
+                                        <div class="expandable-content hidden mt-4 pt-4 border-t border-gray-200 text-left space-y-4 max-h-[400px] overflow-y-auto pr-2">
+                                            <!-- Size 1 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg42.jpg" alt="แก้วขนาด 2 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 2 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 4.7 × สูง 5.7 ซม. <br>สำหรับทดลองหรือของขวัญชิ้นเล็ก</p>
+                                                </div>
+                                            </div>
+                                            <!-- Size 2 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg43.jpg" alt="แก้วขนาด 2 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 2 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 5 × สูง 5.9 ซม. <br>สำหรับทดลองหรือของขวัญชิ้นเล็ก</p>
+                                                </div>
+                                            </div>
+                                            <!-- Size 3 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg401.jpg" alt="แก้วขนาด 2.7 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 2.7 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 5.1 × สูง 6.2 ซม. <br>สำหรับทดลองหรือของขวัญชิ้นเล็ก</p>
+                                                </div>
+                                            </div>
+                                            <!-- Size 4 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg44.jpg" alt="แก้วขนาด 4 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 4 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 6.8 × สูง 5.1 ซม. <br>ใช้ประจำ ปริมาณคุ้มค่า</p>
+                                                </div>
+                                            </div>
+                                            <!-- Size 5 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg4204.JPEG" alt="แก้วขนาด 4 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 4 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 6.1 × สูง 6.3 ซม.<br>ใช้ประจำ ปริมาณคุ้มค่า</p>
+                                                </div>
+                                            </div>
+                                            <!-- Size 6 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg100506.jpg" alt="แก้วขนาด 6 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 6 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 7.8 × สูง 8.1 ซม. <br>ให้ความหอมฟุ้ง เหมาะสำหรับพื้นที่กว้าง</p>
+                                                </div>
+                                            </div>
+                                            <!-- Size 7 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg103006.jpg" alt="แก้วขนาด 6 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 6 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 5.8 × สูง 8.7 ซม.<br>ให้ความหอมฟุ้ง เหมาะสำหรับพื้นที่กว้าง</p>
+                                                </div>
+                                            </div>
+                                            <!-- Style 8 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg36.jpg" alt="แก้วขนาด 8 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 8 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 7.1 × สูง 8.2 ซม.<br>ดีไซน์โมเดิร์น โดดเด่น</p>
+                                                </div>
+                                            </div>
+                                            <!-- Style 9 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg35.jpg" alt="แก้วขนาด 9 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 9 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 7.5 × สูง 8.5 ซม. <br>ดีไซน์โมเดิร์น โดดเด่น</p>
+                                                </div>
+                                            </div>
+                                            <!-- Style 10 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg55.jpg" alt="แก้วขนาด 9 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 9 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 8.4 × สูง 8.7 ซม. <br>ขนาดใหญ่ เหมาะสำหรับพรีเมียม</p>
+                                                </div>
+                                            </div>
+                                            <!-- Style 11 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg30001.jpg" alt="แก้วขนาด 9 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 9 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 7.7 × สูง 9.6 ซม. <br>ขนาดใหญ่ เหมาะสำหรับพรีเมียม</p>
+                                                </div>
+                                            </div>
+                                            <!-- Style 12 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="assets/img/service/Glass/lg3511.JPEG" alt="แก้วขนาด 11 oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 11 oz</h4>
+                                                    <p class="text-sm text-gray-500">กว้าง 8 × สูง 9 ซม. <br>ขนาดใหญ่พิเศษ เหมาะสำหรับตกแต่งหรือเป็นของขวัญ</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Toggle Button -->
+                                        <button class="toggle-details-btn mt-4 w-full btn-secondary px-4 py-2 rounded-full text-sm font-semibold">ดูรายละเอียด</button>
+                                    </div>
+
+                                    <!-- Card 2: Aluminum Tins (Expandable) -->
+                                    <div class="expandable-card hover-card bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center flex flex-col h-full">
+                                        <img src="assets/img/service/Aluminum/aluminum1.jpg" alt="กระปุกอลูมิเนียมสำหรับเทียนหอม" class="rounded-md w-full h-46 object-cover mb-4">
+                                        <div class="flex-grow">
+                                            <h3 class="text-2xl font-display font-semibold">กระปุกอลูมิเนียม</h3>
+                                            <p class="text-gray-500 mt-2">ดีไซน์ทันสมัย น้ำหนักเบา พกพาสะดวก <br>ผลิตจากอะลูมิเนียมคุณภาพ</p>
+                                        </div>
+                                        <!-- Hidden Details Section -->
+                                        <div class="expandable-content hidden mt-4 pt-4 border-t border-gray-200 text-left space-y-4">
+                                            <!-- Size 1 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="https://placehold.co/100x100/d1d5db/4A4A4A?text=50g+Tin" alt="กระปุกอลูมิเนียม 4oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 50 g</h4>
+                                                    <p class="text-sm text-gray-500">ขนาดกะทัดรัด เหมาะสำหรับ Travel Size หรือทำเป็นชุดของขวัญ</p>
+                                                </div>
+                                            </div>
+                                            <!-- Size 2 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="https://placehold.co/100x100/9ca3af/FFFFFF?text=120g+Tin" alt="กระปุกอลูมิเนียม 8oz" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ขนาด 120 g</h4>
+                                                    <p class="text-sm text-gray-500">ขนาดใหญ่ จุใจ ให้กลิ่นหอมฟุ้งกระจายได้ทั่วถึงในพื้นที่กว้าง</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Toggle Button -->
+                                        <button class="toggle-details-btn mt-4 w-full btn-secondary px-4 py-2 rounded-full text-sm font-semibold">ดูรายละเอียด</button>
+                                    </div>
+
+                                    <!-- Card 3: Glass Jars with Lids (Expandable) -->
+                                    <div class="expandable-card hover-card bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center flex flex-col h-full">
+                                        <img src="assets/img/service/glass lids/25.jpg" alt="กระปุกแก้วมีฝาปิด" class="rounded-md w-full h-46 object-cover mb-4">
+                                        <div class="flex-grow">
+                                            <h3 class="text-2xl font-display font-semibold">กระปุกแก้ว/มีฝาปิด</h3>
+                                            <p class="text-gray-500 mt-2">ช่วยคงความหอมได้ยาวนาน มาพร้อมตัวเลือก<br>ฝาไม้และฝาโลหะ</p>
+                                        </div>
+                                        <!-- Hidden Details Section -->
+                                        <div class="expandable-content hidden mt-4 pt-4 border-t border-gray-200 text-left space-y-4">
+                                            <!-- Lid 1 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="https://placehold.co/100x100/c7b299/4A4A4A?text=Wood+Lid" alt="ฝาไม้" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ฝาไม้</h4>
+                                                    <p class="text-sm text-gray-500">ให้ความรู้สึกอบอุ่น เป็นธรรมชาติ สไตล์มินิมอล</p>
+                                                </div>
+                                            </div>
+                                            <!-- Lid 2 -->
+                                            <div class="flex items-center gap-4">
+                                                <img src="https://placehold.co/100x100/a1a1aa/FFFFFF?text=Metal+Lid" alt="ฝาโลหะ" class="w-20 h-20 rounded-md object-cover flex-shrink-0">
+                                                <div>
+                                                    <h4 class="font-semibold">ฝาโลหะ</h4>
+                                                    <p class="text-sm text-gray-500">ดูโมเดิร์นและหรูหรา มีให้เลือกหลายสี เช่น เงิน ทอง ดำ</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Toggle Button -->
+                                        <button class="toggle-details-btn mt-4 w-full btn-secondary px-4 py-2 rounded-full text-sm font-semibold">ดูรายละเอียด</button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Production Info -->
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm hover-card flex items-start gap-6">
+                                    <div class="flex-shrink-0">
+                                        <i data-feather="award" class="w-10 h-10 text-[#8A6F4A] mt-1"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-display font-semibold mb-2">มาตรฐานและคุณภาพ</h4>
+                                        <p class="text-gray-600">ทุกขั้นตอนการผลิตดูแลโดยทีมงานผู้มีประสบการณ์ พร้อมการตรวจสอบคุณภาพ (QC) จากทีม R&D เพื่อให้คุณมั่นใจได้ในสินค้าคุณภาพพรีเมียม กลิ่นหอมสม่ำเสมอ</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm hover-card flex items-start gap-6">
+                                    <div class="flex-shrink-0">
+                                        <i data-feather="clock" class="w-10 h-10 text-[#8A6F4A] mt-1"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-display font-semibold mb-2">ขั้นต่ำและระยะเวลา</h4>
+                                        <p class="text-gray-600"><strong>ขั้นต่ำ:</strong> 20 ชิ้นต่อกลิ่น<br><strong>ระยะเวลาผลิต:</strong> ประมาณ 2-4 สัปดาห์ (ขึ้นอยู่กับจำนวนและความซับซ้อน)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- How to Order -->
+                            <div class="text-center">
+                                <h3 class="text-3xl font-display font-semibold mb-8">ขั้นตอนการสั่งผลิตง่ายๆ</h3>
+                                <div class="grid md:grid-cols-4 gap-8">
+                                    <div class="text-center"><div class="mx-auto bg-rose-100 rounded-full w-20 h-20 flex items-center justify-center mb-3"><i data-feather="edit-3" class="w-10 h-10 text-[#8A6F4A]"></i></div><h4 class="font-semibold">1. แจ้งความต้องการ</h4><p class="text-sm text-gray-500">ชนิดแก้ว/จำนวน</p></div>
+                                    <div class="text-center"><div class="mx-auto bg-rose-100 rounded-full w-20 h-20 flex items-center justify-center mb-3"><i data-feather="file-text" class="w-10 h-10 text-[#8A6F4A]"></i></div><h4 class="font-semibold">2. รับใบเสนอราคา</h4><p class="text-sm text-gray-500">พิจารณาราคา</p></div>
+                                    <div class="text-center"><div class="mx-auto bg-rose-100 rounded-full w-20 h-20 flex items-center justify-center mb-3"><i data-feather="search" class="w-10 h-10 text-[#8A6F4A]"></i></div><h4 class="font-semibold">3. เลือกกลิ่นและทดสอบ</h4><p class="text-sm text-gray-500">ยืนยันตัวอย่าง</p></div>
+                                    <div class="text-center"><div class="mx-auto bg-rose-100 rounded-full w-20 h-20 flex items-center justify-center mb-3"><i data-feather="truck" class="w-10 h-10 text-[#8A6F4A]"></i></div><h4 class="font-semibold">4. ผลิตและส่งมอบ</h4><p class="text-sm text-gray-500">รอรับสินค้า</p></div>
+                                </div>
+                                <a href="#process" class="mt-8 inline-block text-[#8A6F4A] hover:underline font-semibold">ดูรายละเอียดขั้นตอนทั้งหมด →</a>
+                            </div>
+
+                            <!-- FAQ -->
+                            <div>
+                                <h3 class="text-3xl font-display font-semibold mb-8 text-center">คำถามที่พบบ่อย</h3>
+                                <div id="faq-candle-container" class="max-w-3xl mx-auto space-y-4">
+                                    <div class="faq-item bg-white rounded-lg border border-gray-200/80 shadow-sm overflow-hidden transition-all duration-300">
+                                        <div class="faq-question font-medium p-5 flex justify-between items-center cursor-pointer hover:bg-gray-50/80">
+                                            <span class="text-lg text-gray-800">สามารถผลิตกี่กลิ่นได้ต่อการสั่งหนึ่งครั้ง?</span>
+                                            <i data-feather="chevron-down" class="faq-toggle w-6 h-6 text-gray-500"></i>
+                                        </div>
+                                        <div class="faq-answer">
+                                            <p class="px-5 pb-5 pt-2 text-gray-600 border-t border-gray-100">คุณสามารถคละกลิ่นได้ตามต้องการค่ะ แต่ละกลิ่นมีขั้นต่ำในการผลิตที่ 20 ชิ้นค่ะ</p>
+                                        </div>
+                                    </div>
+                                    <div class="faq-item bg-white rounded-lg border border-gray-200/80 shadow-sm overflow-hidden transition-all duration-300">
+                                        <div class="faq-question font-medium p-5 flex justify-between items-center cursor-pointer hover:bg-gray-50/80">
+                                            <span class="text-lg text-gray-800">ลูกค้าต้องมีดีไซน์โลโก้มาเองหรือไม่?</span>
+                                            <i data-feather="chevron-down" class="faq-toggle w-6 h-6 text-gray-500"></i>
+                                        </div>
+                                        <div class="faq-answer">
+                                            <p class="px-5 pb-5 pt-2 text-gray-600 border-t border-gray-100">คุณสามารถนำไฟล์โลโก้ของคุณมาให้เราได้เลย หรือหากยังไม่มี สามารถปรึกษาและให้ทีมงานของเราช่วยออกแบบได้ค่ะ (มีค่าใช้จ่ายเพิ่มเติม)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Call-to-Action -->
+                            <div class="text-center bg-[#e8e0d9] p-12 rounded-xl">
+                                <h2 class="text-4xl font-display font-bold text-gray-800 mb-4">สนใจสร้างแบรนด์เทียนหอมของคุณเอง?</h2>
+                                <p class="text-gray-600 mb-8 max-w-2xl mx-auto">ให้ทีมงานผู้เชี่ยวชาญของเราช่วยเปลี่ยนไอเดียของคุณให้เป็นจริง</p>
+                                <a href="#contact" class="inline-block btn-primary px-10 py-3 rounded-full text-lg font-semibold">ติดต่อขอใบเสนอราคา</a>
+                                <div class="mt-6 text-gray-700">
+                                    <p>หรือติดต่อด่วน: <a href="tel:081-910-0224" class="font-semibold hover:underline">081-910-0224</a> | Line: <a href="#" class="font-semibold hover:underline">@candlelike</a></p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    
+                    <!-- Sachet Service Content - NEW DESIGN -->
+                    <div id="sachets" class="tab-content">
+                    <div class="max-w-6xl mx-auto space-y-24">
+
+                        <!-- Intro -->
+                        <div class="text-center fade-in">
+                            <h2 class="text-4xl md:text-5xl font-display font-semibold mb-4 text-gray-800">บริการรับผลิตถุงหอม</h2>
+                            <p class="text-lg text-gray-600 max-w-3xl mx-auto">มอบความหอมอันน่าจดจำในทุกพื้นที่ด้วยบริการผลิตถุงหอม (Scented Sachet) ที่ออกแบบได้ตามใจคุณ เหมาะสำหรับเป็นของขวัญ ของชำร่วย หรือสร้างบรรยากาศให้แบรนด์ของคุณ</p>
+                        </div>
+
+                        <!-- Core Features Grid -->
+                        <div class="grid md:grid-cols-3 gap-10 text-center">
+                            <div class="hover-card bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+                            <div class="mx-auto bg-[#f3efe9] rounded-full w-20 h-20 flex items-center justify-center mb-4">
+                                 <i class="fas fa-leaf fa-3x text-[#8A6F4A]"></i>
+                            </div>
+                            <h3 class="text-2xl font-display font-semibold mb-2">วัตถุดิบจากธรรมชาติ</h3>
+                            <p class="text-gray-500">ใช้หินภูเขาไฟที่กักเก็บและกระจายกลิ่นได้ยาวนาน พัฒนาสูตรโดยทีม R&D ของเรา</p>
+                        </div>
+                            <div class="hover-card bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+                                <div class="mx-auto bg-[#f3efe9] rounded-full w-20 h-20 flex items-center justify-center mb-4"><i data-feather="shopping-bag" class="w-10 h-10 text-[#8A6F4A]"></i></div>
+                                <h3 class="text-2xl font-display font-semibold mb-2">ดีไซน์ถุงได้เอง</h3>
+                                <p class="text-gray-500">เลือกชนิดผ้า รูปแบบถุง และติดป้ายแบรนด์/โลโก้ของคุณ เพื่อสร้างเอกลักษณ์เฉพาะตัว</p>
+                            </div>
+                            <div class="hover-card bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+                                <div class="mx-auto bg-[#f3efe9] rounded-full w-20 h-20 flex items-center justify-center mb-4"><i data-feather="gift" class="w-10 h-10 text-[#8A6F4A]"></i></div>
+                                <h3 class="text-2xl font-display font-semibold mb-2">เหมาะกับทุกโอกาส</h3>
+                                <p class="text-gray-500">นิยมใช้เป็นของพรีเมียมสำหรับองค์กร หรือของชำร่วยในงานแต่งงานและอีเวนต์ต่างๆ</p>
+                            </div>
+                        </div>
+                            
+                            <!-- Detailed Features Section -->
+                            <div class="space-y-16">
+                                <!-- Scented Materials -->
+                                <div class="grid md:grid-cols-2 gap-12 items-center">
+                                    <img src="assets/img/service/shets.jpg" alt="หินภูเขาไฟธรรมชาติสำหรับถุงหอม" class="rounded-lg shadow-xl w-full">
+                                    <div>
+                                        <h3 class="text-3xl font-display font-semibold mb-4">คุณสมบัติของถุงหอม</h3>
+                                        <p class="text-gray-600 mb-4">เราใช้หินภูเขาไฟธรรมชาติที่ผ่านกระบวนการพิเศษ ทำให้สามารถดูดซับและค่อยๆ ปล่อยกลิ่นหอมออกมาได้อย่างสม่ำเสมอและยาวนาน เหมาะสำหรับพื้นที่ปิด เช่น รถยนต์ ตู้เสื้อผ้า หรือลิ้นชัก โดยพัฒนาสูตรจากฝ่าย R&D</p>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>กระจายกลิ่นได้ดี:</strong> ให้ความหอมยาวนานและคงที่</span></li>
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>เติมกลิ่นได้:</strong> สามารถหยดน้ำมันหอมระเหยเพิ่มได้เมื่อกลิ่นเริ่มจาง</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <!-- Design Options -->
+                                <div class="grid md:grid-cols-2 gap-12 items-center">
+                                    <div class="md:order-last">
+                                        <img src="assets/img/service/sachet/sachet4.jpg" alt="ตัวเลือกการออกแบบถุงหอม" class="rounded-lg shadow-xl w-full">
+                                    </div>
+                                    <div>
+                                        <h3 class="text-3xl font-display font-semibold mb-4">ตัวเลือกการออกแบบ</h3>
+                                        <p class="text-gray-600 mb-4">เช่นเดียวกับเทียนหอม เราให้อิสระคุณในการออกแบบถุงหอมได้อย่างเต็มที่</p>
+                                         <ul class="space-y-3">
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>เลือกดีไซน์ถุง:</strong> มีทั้งถุงผ้าและถุงตาข่ายหลากหลายรูปแบบให้เลือก</span></li>
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>ติดป้ายแบรนด์:</strong> เพิ่มความเป็นเอกลักษณ์ด้วยโลโก้ของคุณบนป้าย Tag</span></li>
+                                            <li class="flex items-start"><i data-feather="check" class="w-5 h-5 mr-3 text-[#8A6F4A] mt-1 flex-shrink-0"></i><span><strong>เลือกกลิ่นเฉพาะ:</strong> สามารถเลือกหรือผสมกลิ่นใหม่ได้ที่โชว์รูมของเรา</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- NEW: Sachet Image Gallery -->
+                            <div class="pt-16">
+                                <div class="text-center mb-12">
+                                    <h2 class="text-4xl font-display font-semibold">ตัวอย่างผลิตภัณฑ์ถุงหอม</h2>
+                                    <p class="mt-2 text-gray-600">สร้างสรรค์ถุงหอมที่สะท้อนแบรนด์ของคุณในทุกรายละเอียด</p>
+                                </div>
+                                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    <!-- Image 1: Sachet with Logo -->
+                                    <div class="hover-card bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center">
+                                        <img src="assets/img/service/sachet/sachet3.jpg" alt="ถุงหอมผ้าลินินพร้อมป้ายโลโก้" class="rounded-md w-full h-50 object-cover mb-4">
+                                        <h3 class="text-xl font-display font-semibold">ดีไซน์เฉพาะตัว</h3>
+                                        <p class="text-gray-500 mt-1">ถุงหอมพร้อมป้ายแบรนด์ของคุณ สร้างการจดจำที่น่าประทับใจ</p>
+                                    </div>
+                                    <!-- Image 2: Gift Set -->
+                                    <div class="hover-card bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center">
+                                        <img src="assets/img/service/sachet/sachet2.jpg" alt="ชุดของขวัญถุงหอมและเทียนหอม" class="rounded-md w-full h-50 object-cover mb-4">
+                                        <h3 class="text-xl font-display font-semibold">ชุดของขวัญสุดพิเศษ</h3>
+                                        <p class="text-gray-500 mt-1">จัดเซ็ตร่วมกับสินค้าอื่น ๆ เพื่อเป็นของขวัญในโอกาสสำคัญ</p>
+                                    </div>
+                                    <!-- Image 3: In Use -->
+                                    <div class="hover-card bg-white p-6 rounded-xl border border-gray-100 shadow-sm text-center">
+                                        <img src="assets/img/service/sachet/sachet1.jpg" alt="ถุงหอมแขวนในรถยนต์" class="rounded-md w-full h-50 object-cover mb-4">
+                                        <h3 class="text-xl font-display font-semibold">มอบความหอมทุกที่</h3>
+                                        <p class="text-gray-500 mt-1">เหมาะสำหรับสร้างบรรยากาศในรถยนต์ ตู้เสื้อผ้า หรือพื้นที่ส่วนตัว</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Production Info & Usage -->
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm hover-card flex items-start gap-6">
+                                    <div class="flex-shrink-0">
+                                        <i data-feather="package" class="w-10 h-10 text-[#8A6F4A] mt-1"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-display font-semibold mb-2">ขั้นต่ำการผลิต</h4>
+                                        <p class="text-gray-600"><strong>ขั้นต่ำ:</strong> 50 ชิ้นต่อกลิ่น</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm hover-card flex items-start gap-6">
+                                    <div class="flex-shrink-0">
+                                        <i data-feather="star" class="w-10 h-10 text-[#8A6F4A] mt-1"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-display font-semibold mb-2">การใช้งานและโอกาส</h4>
+                                        <p class="text-gray-600">เหมาะสำหรับทำเป็นของพรีเมียมแจกลูกค้า หรือของชำร่วยในงานแต่งงานเพื่อสร้างความทรงจำหอมๆ
+                                        <br><strong>ระยะเวลาผลิต:</strong> ประมาณ 2-4 สัปดาห์ (ขึ้นอยู่กับจำนวนและความซับซ้อน)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- How to Order -->
+                            <div class="text-center">
+                                <h3 class="text-3xl font-display font-semibold mb-8">ขั้นตอนการสั่งผลิตง่ายๆ</h3>
+                                <div class="grid md:grid-cols-4 gap-8">
+                                    <div class="text-center"><div class="mx-auto bg-rose-100 rounded-full w-20 h-20 flex items-center justify-center mb-3"><i data-feather="edit-3" class="w-10 h-10 text-[#8A6F4A]"></i></div><h4 class="font-semibold">1. แจ้งความต้องการ</h4><p class="text-sm text-gray-500">ดีไซน์/จำนวน</p></div>
+                                    <div class="text-center"><div class="mx-auto bg-rose-100 rounded-full w-20 h-20 flex items-center justify-center mb-3"><i data-feather="file-text" class="w-10 h-10 text-[#8A6F4A]"></i></div><h4 class="font-semibold">2. รับใบเสนอราคา</h4><p class="text-sm text-gray-500">พิจารณาราคา</p></div>
+                                    <div class="text-center"><div class="mx-auto bg-rose-100 rounded-full w-20 h-20 flex items-center justify-center mb-3"><i data-feather="search" class="w-10 h-10 text-[#8A6F4A]"></i></div><h4 class="font-semibold">3. เลือกกลิ่นและทดสอบ</h4><p class="text-sm text-gray-500">ยืนยันตัวอย่าง</p></div>
+                                    <div class="text-center"><div class="mx-auto bg-rose-100 rounded-full w-20 h-20 flex items-center justify-center mb-3"><i data-feather="truck" class="w-10 h-10 text-[#8A6F4A]"></i></div><h4 class="font-semibold">4. ผลิตและส่งมอบ</h4><p class="text-sm text-gray-500">รอรับสินค้า</p></div>
+                                </div>
+                                <a href="#process" class="mt-8 inline-block text-[#8A6F4A] hover:underline font-semibold">ดูรายละเอียดขั้นตอนทั้งหมด →</a>
+                            </div>
+
+                            <!-- FAQ -->
+                            <div>
+                                <h3 class="text-3xl font-display font-semibold mb-8 text-center">คำถามที่พบบ่อย</h3>
+                                <div id="faq-sachet-container" class="max-w-3xl mx-auto space-y-4">
+                                    <div class="faq-item bg-white rounded-lg border border-gray-200/80 shadow-sm overflow-hidden transition-all duration-300">
+                                        <div class="faq-question font-medium p-5 flex justify-between items-center cursor-pointer hover:bg-gray-50/80">
+                                            <span class="text-lg text-gray-800">ขั้นต่ำในการผลิตถุงหอมเท่าไหร่?</span>
+                                            <i data-feather="chevron-down" class="faq-toggle w-6 h-6 text-gray-500"></i>
+                                        </div>
+                                        <div class="faq-answer">
+                                            <p class="px-5 pb-5 pt-2 text-gray-600 border-t border-gray-100">ขั้นต่ำในการสั่งผลิตถุงหอมคือ <strong>50 ชิ้นต่อกลิ่น</strong> ค่ะ ซึ่งเป็นจำนวนที่เหมาะสำหรับทั้งการเริ่มต้นสร้างแบรนด์ใหม่ และการทำเป็นของชำร่วยในโอกาสพิเศษต่างๆ ค่ะ</p>
+                                        </div>
+                                    </div>
+                                    <div class="faq-item bg-white rounded-lg border border-gray-200/80 shadow-sm overflow-hidden transition-all duration-300">
+                                        <div class="faq-question font-medium p-5 flex justify-between items-center cursor-pointer hover:bg-gray-50/80">
+                                            <span class="text-lg text-gray-800">กลิ่นของถุงหอมอยู่ได้นานแค่ไหน?</span>
+                                            <i data-feather="chevron-down" class="faq-toggle w-6 h-6 text-gray-500"></i>
+                                        </div>
+                                        <div class="faq-answer">
+                                            <p class="px-5 pb-5 pt-2 text-gray-600 border-t border-gray-100">โดยปกติแล้ว กลิ่นจะหอมนานประมาณ <strong>1-2 เดือน</strong> ขึ้นอยู่กับขนาดของพื้นที่และสภาพอากาศค่ะ ข้อดีของหินภูเขาไฟที่เราใช้คือ เมื่อกลิ่นเริ่มจางลง คุณสามารถหยดน้ำมันหอมระเหยกลิ่นเดิมเพื่อเติมความหอมให้กลับมาเหมือนใหม่ได้</p>
+                                        </div>
+                                    </div>
+                                     <div class="faq-item bg-white rounded-lg border border-gray-200/80 shadow-sm overflow-hidden transition-all duration-300">
+                                        <div class="faq-question font-medium p-5 flex justify-between items-center cursor-pointer hover:bg-gray-50/80">
+                                            <span class="text-lg text-gray-800">สามารถเลือกชนิดของผ้าสำหรับทำถุงได้หรือไม่?</span>
+                                            <i data-feather="chevron-down" class="faq-toggle w-6 h-6 text-gray-500"></i>
+                                        </div>
+                                        <div class="faq-answer">
+                                            <p class="px-5 pb-5 pt-2 text-gray-600 border-t border-gray-100">ได้แน่นอนค่ะ เรามีผ้าให้เลือกหลากหลายชนิด เช่น <strong>ผ้าลินิน, ผ้าฝ้าย, และผ้าดิบ</strong> เพื่อให้เข้ากับคอนเซ็ปต์ของแบรนด์คุณ หรือหากคุณมีผ้าที่ต้องการนำมาให้เราผลิตก็สามารถทำได้เช่นกันค่ะ</p>
+                                        </div>
+                                    </div>
+                                     <div class="faq-item bg-white rounded-lg border border-gray-200/80 shadow-sm overflow-hidden transition-all duration-300">
+                                        <div class="faq-question font-medium p-5 flex justify-between items-center cursor-pointer hover:bg-gray-50/80">
+                                            <span class="text-lg text-gray-800">มีบริการออกแบบโลโก้หรือป้าย Tag หรือไม่?</span>
+                                            <i data-feather="chevron-down" class="faq-toggle w-6 h-6 text-gray-500"></i>
+                                        </div>
+                                        <div class="faq-answer">
+                                            <p class="px-5 pb-5 pt-2 text-gray-600 border-t border-gray-100">มีค่ะ เรามีบริการออกแบบครบวงจร ตั้งแต่ <strong>ป้าย Tag, การ์ดคำแนะนำ ไปจนถึงแพ็กเกจจิ้ง</strong> เพื่อให้สินค้าของคุณสมบูรณ์และพร้อมสร้างความประทับใจได้ทันที</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Call-to-Action -->
+                            <div class="text-center bg-[#e8e0d9] p-12 rounded-xl">
+                                <h2 class="text-4xl font-display font-bold text-gray-800 mb-4">สร้างสรรค์ถุงหอมในแบบของคุณ</h2>
+                                <p class="text-gray-600 mb-8 max-w-2xl mx-auto">ติดต่อเราเพื่อสอบถามและเริ่มต้นสร้างผลิตภัณฑ์ที่น่าจดจำสำหรับแบรนด์ของคุณ</p>
+                                <a href="#contact" class="inline-block btn-primary px-10 py-3 rounded-full text-lg font-semibold">สอบถามเพื่อผลิตถุงหอม</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section:= ขั้นตอนการผลิต -->
+        <section id="process" class="section py-20 bg-gray-50"> <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-display font-bold">ขั้นตอนการสั่งผลิต</h1>
+            <p class="mt-4 text-lg text-gray-600">เราทำให้กระบวนการสั่งผลิตเป็นเรื่องง่ายใน 6 ขั้นตอน</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="p-8 text-center bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-[#8A6F4A] text-white mb-5">
+                    <i class="fas fa-comments fa-2x"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold text-gray-800">01. สอบถามและระบุความต้องการ <br>(initial Consultation)</h3>
+                <p class="mt-2 text-gray-600">
+                ติดต่อเรา แจ้งความต้องการสินค้าและรายละเอียด <br >เพื่อรับคำแนะนำตรงจุด
+            </div>
+
+            <div class="p-8 text-center bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-[#8A6F4A] text-white mb-5">
+                    <i class="fas fa-file-invoice-dollar fa-2x"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold text-gray-800">02. เสนอราคาและแผนการผลิต <br>(Quotation & Production Plan)</h3>
+                <p class="mt-2 text-gray-600">ประเมินข้อมูล จัดทำใบเสนอราคา ระบุระยะเวลาผลิต และปรับรายละเอียดให้ตรงงบและความต้องการจนได้แผนที่ตกลงร่วมกัน</p>
+            </div>
+            <div class="p-8 text-center bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="200">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-[#8A6F4A] text-white mb-5">
+                    <i class="fas fa-vial fa-2x"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold text-gray-800">03. เลือกสูตรและกลิ่น <br>(Fragrance & Formula Selection)</h3>
+                <p class="mt-2 text-gray-600">เลือกกลิ่นและสูตรตรงคอนเซ็ปต์ ทดลองที่โชว์รูมหรือรับตัวอย่างทางไปรษณีย์ พร้อมคำแนะนำจากผู้เชี่ยวชาญเพื่อสร้างเอกลักษณ์สินค้าเฉพาะตัว</p>
+            </div>
+
+            <div class="p-8 text-center bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="300">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-[#8A6F4A] text-white mb-5">
+                    <i class="fas fa-glass-water fa-2x"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold text-gray-800">04. สร้างตัวอย่างสินค้า <br>(Sampling & Prototype)</h3>
+                <p class="mt-2 text-gray-600">จัดทำตัวอย่างสินค้า 1–2 ชิ้นให้ลูกค้าทดสอบ <br> ตรวจสอบความพึงพอใจ และปรับแก้ก่อนผลิตจริง</p>
+            </div>
+
+            <div class="p-8 text-center bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="400">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-[#8A6F4A] text-white mb-5">
+                    <i class="fas fa-boxes-stacked fa-2x"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold text-gray-800">05. การผลิตและส่งมอบ <br>(Production & Delivery)</h3>
+                <p class="mt-2 text-gray-600">ผลิตสินค้าตามจำนวนที่สั่ง ควบคุมคุณภาพ แพ็คสินค้าตามที่ลูกค้ากำหนด หลังจากนั้นสินค้าจะถูกจัดส่งให้ลูกค้า <br>ตามเวลาที่ตกลง</p>
+            </div>
+            
+            <div class="p-8 text-center bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="500">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-[#8A6F4A] text-white mb-5">
+                    <i class="fas fa-headset fa-2x"></i>
+                </div>
+                <h3 class="text-xl font-display font-semibold text-gray-800">06. บริการหลังการขาย <br>(After-Sales Support)</h3>
+                <p class="mt-2 text-gray-600">รับฟัง feedback ให้คำแนะนำการเก็บรักษา และช่วยดูแลคุณภาพสินค้าหลังส่งมอบ</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Section: เกี่ยวกับเรา (About Us) - Unchanged -->
+        <section id="about" class="section fade-in py-20">
+    <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-5 gap-12 items-center">
+            <div class="md:col-span-2">
+                <img src="assets/img/About Us/candlelikelocation2.jpg" alt="บรรยากาศโรงงาน" class="rounded-lg shadow-xl w-full h-96 object-cover">
+            </div>
+            <div class="md:col-span-3">
+                <h1 class="text-5xl font-display font-bold">เรื่องราวของเรา</h1>
+                <div class="mt-4 text-gray-600 leading-relaxed">
+                    <p class="mb-6">
+                        CandleLike เริ่มจากสิ่งเล็กๆ ที่เราชื่นชอบการใช้เทียน เริ่มต้นเมื่อปี 2545 เราได้เริ่มผลิตเทียนใช้เองในครอบครัว จนมีเพื่อนบ้านมาขอซื้อเพื่อนำไปใช้ นับเป็นก้าวแรกที่ได้เริ่มต้นขายเทียนหอม เป็นธุรกิจเล็กๆ นับตั้งแต่นั้นเป็นต้นมา
+                    </p>
+                    <p class="mb-6">
+                        เราได้พัฒนารูปเทียนหอม ปรับปรุง พัฒนาตามความต้องการของลูกค้ามาเรื่อยๆ และได้ดำเนินเป็นรูปธุรกิจอย่างเต็มตัวเมื่อปี 2554 เพื่อผลิตสินค้าออกสู่ตลาด หลากหลายรูปแบบ ปัจจุบัน CandleLike ได้ดำเนินธุรกิจในรูปแบบนิติบุคคล ในชื่อ หจก.แคนเดิลไลค์ ไอเดีย "CandleLike iDea" โดยจดทะเบียนจัดตั้งเป็นนิติบุคคลอย่างถูกต้องตามกฎหมาย เพื่อขยายธุรกิจให้เติบโต
+                    </p>
+                    <p class="mb-6">
+                        ด้วยประสบการณ์ การผลิตเทียนหอมมากกว่า 15 ปี ปัจจุบันเรามีลูกค้าหลากหลายในแต่ละประเภทธุรกิจที่มอบความไว้วางใจ ให้เราผลิตสินค้า ของแจก ของชำร่วย และรับผลิตเป็น OEM ซึ่งเทียนหอมทุกชิ้นจาก CandleLike เกิดจากความตั้งใจ ผลิตให้ดีที่สุด และจำหน่ายในราคาที่เหมาะสม สินค้าในปัจจุบันของเรา มีทั้งเทียนหอม น้ำมันหอมระเหย ถุงหอม และผลิตภัณฑ์เครื่องหอมต่างๆ 
+                    </p>
+                    <p>
+                        CandleLike ได้จัดซื้อที่ดินในจังหวัดนครปฐม เพื่อก่อสร้างเป็นโชว์รูมให้บริการลูกค้า ในการสั่งทำสินค้า และเข้าทดลองดมกลิ่นอีกทั้งให้เห็นสินค้าจริง
+                    </p>
+                </div>
+
+                <div class="mt-8 border-t border-gray-200 pt-8">
+                    <h3 class="text-2xl font-display font-semibold">ทีมงานของเรา</h3>
+                    <p class="mt-2 text-gray-600">
+                        ทีมงานผู้เชี่ยวชาญด้านกลิ่นและช่างฝีมือ พร้อมเปลี่ยนไอเดียของคุณให้เป็นผลิตภัณฑ์ที่น่าประทับใจ
+                    </p>
+
+                    <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-2 xl:gap-x-8">
+                        <div class="group relative">
+                            <div class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80">
+                                <img src="assets/img/About Us/about_2.jpg" alt="คำอธิบายรูปภาพที่ 1" class="h-full w-full object-cover object-center lg:h-full lg:w-full">
+                            </div>
+                        </div>
+
+                        <div class="group relative">
+                            <div class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80">
+                                <img src="assets/img/About Us/about_3.jpg" alt="คำอธิบายรูปภาพที่ 2" class="h-full w-full object-cover object-center lg:h-full lg:w-full">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-gray-200">
+            <h3 class="text-2xl font-display font-semibold text-center">ลูกค้าที่ไว้วางใจเรา</h3>
+            <p class="mt-2 text-gray-600 text-center">
+                เราภูมิใจที่ได้เป็นส่วนหนึ่งในความสำเร็จของแบรนด์ชั้นนำมากมาย
+            </p>
+            <div class="mt-10 flex justify-center items-center">
+                <img src="assets/logocustermer-removebg-preview.png" alt="ลูกค้า" style="width: 1500px; max-width: 100%;">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <!-- Section: ผลงาน (Portfolio) - Unchanged -->
+        <section id="portfolio" class="section fade-in py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h1 class="text-5xl font-display font-bold">ผลงานของเรา</h1>
+                    <p class="mt-4 text-lg text-gray-600">ตัวอย่างผลงานที่เราได้สร้างสรรค์ร่วมกับลูกค้าคนพิเศษ</p>
+                </div>
+                <!-- Filter Buttons -->
+                <div class="flex justify-center space-x-2 md:space-x-4 mb-12">
+                    <button class="filter-btn active btn-secondary px-4 py-2 rounded-full text-sm md:text-base" data-filter="all">ทั้งหมด</button>
+                    <button class="filter-btn btn-secondary px-4 py-2 rounded-full text-sm md:text-base" data-filter="candle">เทียนหอม</button>
+                    <button class="filter-btn btn-secondary px-4 py-2 rounded-full text-sm md:text-base" data-filter="sachet">ถุงหอม</button>
+                    <button class="filter-btn btn-secondary px-4 py-2 rounded-full text-sm md:text-base" data-filter="gift">ของชำร่วย</button>
+                </div>
+                <!-- Portfolio Grid -->
+                <div id="portfolio-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Portfolio Item 1 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/1.jpg" alt="ผลงานเทียนหอม The Flora Cafe" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x600/e8e0d9/4A4A4A?text=Project+A';">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมแก้วช็อต</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 2 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/2.jpg" alt="ผลงานถุงหอม Blissful Spa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x600/d4c8be/4A4A4A?text=Project+B';">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมแก้วช็อต</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 3 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/4.jpg" alt="ผลงานของชำร่วยงานแต่งงาน" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x600/f0e9e2/4A4A4A?text=Project+C';">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมแก้วช็อต</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 4 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/3.jpg" alt="ผลงาน Scent Marketing สำหรับโรงแรม" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอม</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 5 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/5.jpg" alt="ผลงานชุดของขวัญปีใหม่" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมมีฝาปิด</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 6 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/6.jpg" alt="ผลงานแบรนด์ถุงหอมออนไลน์" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับองค์กร</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 7 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/7.jpg" alt="ผลงานของชำร่วยอีเวนต์" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับองค์กร</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 8 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/8.jpg" alt="ผลงานเทียนสำหรับตกแต่งบ้าน" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับองค์กร</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 9 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/9.jpg" alt="ผลงานของขวัญสำหรับองค์กร" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับองค์กร</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 10 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="gift">
+                        <img src="assets/img/portfolio/19.jpg" alt="ผลงานถุงหอมสำหรับตู้เสื้อผ้า" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 11 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="gift">
+                        <img src="assets/img/portfolio/20.jpg" alt="ผลงานเทียนหอมอโรม่า" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 12 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="gift">
+                        <img src="assets/img/portfolio/12.jpg" alt="ผลงานคอลเลคชั่นเทศกาล" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Portfolio Item 13 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="gift">
+                        <img src="assets/img/portfolio/13.jpg" alt="ผลงานเทียนหอมสำหรับสปา" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 14 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="gift">
+                        <img src="assets/img/portfolio/14.jpg" alt="ผลงานถุงหอมสำหรับรถยนต์" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 15 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="candle">
+                        <img src="assets/img/portfolio/15.jpg" alt="ผลงานของขวัญวันเกิด" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมกระปุกอลูมิเนียม</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 16 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="gift">
+                        <img src="assets/img/portfolio/16.jpg" alt="ผลงานเทียนหอมสำหรับร้านอาหาร" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 17 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="gift">
+                        <img src="assets/img/portfolio/17.jpg" alt="ผลงานถุงหอมสำหรับลิ้นชัก" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 18 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="gift">
+                        <img src="assets/img/portfolio/18.jpg" alt="ผลงานของขวัญแสดงความยินดี" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">เทียนหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 19 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="sachet">
+                        <img src="assets/img/portfolio/10.jpg" alt="ผลงานเทียนหอมสำหรับโยคะ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">ถุงหอม OEM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 20 -->
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg hover-card aspect-square" data-category="sachet">
+                        <img src="assets/img/portfolio/11.jpg" alt="ผลงานถุงหอมสำหรับห้องน้ำ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-all duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <p class="text-xs sm:text-sm opacity-80">ถุงหอมสำหรับของชำร่วย</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+
+
+<!-- Section: บทความ (Blog) - REDESIGNED -->
+<section id="blog" class="section fade-in py-20 bg-[#FDFBF8]">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-display font-bold">บทความและเคล็ดลับ</h1>
+            <p class="mt-4 text-lg text-gray-600">เกร็ดความรู้และแรงบันดาลใจเกี่ยวกับโลกของความหอม โดย CandleLike</p>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="space-y-12">
+
+            <!-- Article Card 1: Featured Post -->
+            <div class="article-card bg-white rounded-xl shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-xl">
+                <!-- Summary View -->
+                <div class="summary-view p-6 md:p-8">
+                    <div class="grid md:grid-cols-5 gap-8 items-center">
+                        <div class="md:col-span-2">
+                            <img src="assets/img/blog/blog1.jpg" alt="เทียนหอมกำลังถูกจุดในห้องที่ตกแต่งสวยงาม" class="rounded-lg w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/e8e0d9/4A4A4A?text=Featured+Article';">
+                        </div>
+                        <div class="md:col-span-3">
+                            <span class="text-sm text-[#8A6F4A] font-semibold font-article">คู่มือมือใหม่ใช้เทียนหอม</span>
+                            <h2 class="text-3xl font-display font-semibold my-2">เทียนหอม จุดให้หอม: คู่มือฉบับสมบูรณ์</h2>
+                            <p class="text-gray-600 mb-4 font-article">
+                                เริ่มต้นการเดินทางสู่โลกแห่งความหอมกับ **เทียนหอม** คุณภาพ บทความนี้จะพาคุณไปรู้จักตั้งแต่ชนิดของแว็กซ์, การเลือก **น้ำมันหอมระเหย**, ไปจนถึงเคล็ดลับการจุดและดูแลรักษาเพื่อให้เทียนหอมของคุณส่งกลิ่นหอมฟุ้งและใช้งานได้ยาวนานที่สุด...
+                            </p>
+                            <button class="toggle-article-btn font-semibold text-[#8A6F4A] hover:underline font-article">อ่านเพิ่มเติม →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Article View (Hidden by default) -->
+                <div class="full-article-view hidden">
+                    <img src="assets/img/blog/blog2.jpg" alt="Cover Image: เทียนหอมในบรรยากาศอบอุ่น" class="w-full h-64 md:h-96 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1600x800/e8e0d9/4A4A4A?text=Warm+Sunlight+on+Candles';">
+                    <div class="p-6 md:p-10 max-w-4xl mx-auto article-content font-article">
+                        <header class="text-center mb-12">
+                             <h1 class="text-4xl md:text-5xl font-bold text-gray-800">เทียนหอม จุดให้หอม: <br>คู่มือฉบับสมบูรณ์</h1>
+                        </header>
+                        
+                        <p class="text-xl text-gray-700 leading-relaxed">เริ่มต้นการเดินทางสู่โลกแห่งความหอมกับเทียนหอมคุณภาพ บทความนี้จะพาคุณรู้จักตั้งแต่ชนิดของแว็กซ์ การเลือกน้ำมันหอมระเหย ไปจนถึงเทคนิคการจุดและดูแลรักษา เพื่อให้เทียนหอมของคุณส่งกลิ่นฟุ้งนาน คุ้มค่า และปลอดภัย</p>
+
+                        <div class="grid md:grid-cols-2 gap-12 items-center my-12">
+                            <div class="md:order-last">
+                                <h2>🌿 แว็กซ์คือหัวใจของเทียนหอม</h2>
+                                <h3>ประเภทแว็กซ์ยอดนิยม</h3>
+                                <ul>
+                                    <li><strong>ไขถั่วเหลือง (Soy Wax):</strong> เผาไหม้สะอาด เนื้อเนียน กลิ่นนุ่มนวล</li>
+                                    <li><strong>พาราฟิน (Paraffin Wax):</strong> ให้กลิ่นชัดเจน ต้นทุนคุ้มค่า</li>
+                                    <li><strong>ผสมน้ำมันพืช (Blends):</strong> ปรับสมดุล “กลิ่น–เนื้อเทียน–ระยะเวลาจุด”</li>
+                                </ul>
+                            </div>
+                            <img src="assets/img/blog/blog4.jpg" alt="เกล็ดไขถั่วเหลือง" class="rounded-lg shadow-sm w-full h-full object-cover">
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-12 items-center my-12">
+                            <div>
+                                <h2>✨ เลือกกลิ่นอย่างไรให้ใช่</h2>
+                                <ul>
+                                    <li><strong>กลิ่นผ่อนคลาย:</strong> ลาเวนเดอร์, คาโมมายล์, แซนดัลวูด</li>
+                                    <li><strong>กลิ่นสดชื่นโฟกัส:</strong> เปปเปอร์มินต์, เลมอน, โรสแมรี่</li>
+                                    <li><strong>กลิ่นต้อนรับอบอุ่น:</strong> วานิลลา, แอมเบอร์, ตองก้า</li>
+                                </ul>
+                                <p><strong>ทิป:</strong> เริ่มจาก Discovery Set ขนาดเล็ก 2–4 กลิ่น เพื่อหาคู่ใจ</p>
+                            </div>
+                            <img src="assets/img/blog/blog5.png" alt="ขวดน้ำมันหอมระเหย" class="rounded-lg shadow-sm w-full h-full object-cover">
+                        </div>
+
+                        <h2>🕯️ ไส้เทียน (Wick) และภาชนะ</h2>
+                        <ul>
+                            <li><strong>ขนาดไส้เทียน:</strong> ต้องสมดุลกับเส้นผ่านศูนย์กลางภาชนะ (ไส้ใหญ่ไป = ไฟสูง/ควัน, ไส้เล็กไป = ผิวยุบกลาง)</li>
+                            <li><strong>จำนวนไส้:</strong> ภาชนะใหญ่ (เช่น 9–11 oz) อาจใช้ Double Wick เพื่อผิวละลายเต็มหน้าไวขึ้น</li>
+                            <li><strong>ภาชนะ:</strong> แก้วใส/ฝาไม้/กระปุกอะลูมิเนียม—เลือกให้เข้ากับภาพลักษณ์แบรนด์และการกระจายกลิ่น</li>
+                        </ul>
+                        
+                        <div class="grid md:grid-cols-2 gap-12 items-center my-12">
+                             <div>
+                                <h2>🔥 วิธีจุดครั้งแรก (First Burn) สำคัญที่สุด</h2>
+                                <ul>
+                                    <li>เล็มไส้เทียนให้ยาว 5–7 มม.</li>
+                                    <li>จุดทิ้งไว้จนผิวหน้าเทียนละลาย ถึงขอบภาชนะ (ประมาณ 1–2 ชม. ขึ้นกับขนาด)</li>
+                                    <li>หลีกเลี่ยงการเป่าให้ดับ—ใช้ snuffer หรือจุ่มไส้ลงในน้ำตาเทียนแล้วดันกลับ</li>
+                                </ul>
+                             </div>
+                             <img src="assets/img/blog/blog3.jpg" alt="หน้าเทียนที่ละลายถึงขอบแก้วอย่างสมบูรณ์" class="rounded-lg shadow-sm w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x500/f0e9e2/4A4A4A?text=First+Burn';">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-12 items-center my-12">
+                            <div class="md:order-last">
+                                <h2>💖 การดูแลรักษาให้หอมยาวนาน</h2>
+                                <ul>
+                                    <li>เล็มไส้เทียน ก่อนจุดทุกครั้ง</li>
+                                    <li>วางในพื้นที่ อากาศนิ่ง (ไม่โดนลมแรง)</li>
+                                    <li>ปิดฝาเมื่อไม่ใช้งาน ลดการระเหยของกลิ่นและฝุ่น</li>
+                                    <li>เวลาจุดต่อครั้ง ไม่เกิน 3–4 ชม. เพื่อยืดอายุเทียน</li>
+                                </ul>
+                            </div>
+                             <img src="https://placehold.co/600x800/d4c8be/4A4A4A?text=Candle+Care" alt="การดูแลรักษาเทียนหอม" class="rounded-lg shadow-sm w-full h-full object-cover">
+                        </div>
+
+                        <h2>⚠️ ความปลอดภัยที่ต้องรู้</h2>
+                        <ul>
+                            <li>วางบนพื้นผิวเรียบ ทนความร้อน ห่างผ้าม่านและของติดไฟ</li>
+                            <li>ไม่ทิ้งเทียนไว้ลำพัง และให้พ้นมือเด็ก/สัตว์เลี้ยง</li>
+                            <li>หยุดใช้หากเหลือเนื้อเทียน ต่ำกว่า 1 ซม. เพื่อปกป้องภาชนะ</li>
+                        </ul>
+                        
+                        <p class="mt-8 text-lg"><strong>สรุปสั้น:</strong> เลือกแว็กซ์และกลิ่นให้ตรงไลฟ์สไตล์ ดูแล First Burn ให้ดี เล็มไส้สม่ำเสมอ—เท่านี้ก็ได้ประสบการณ์แสง–กลิ่นที่พิเศษยาวนาน</p>
+
+                        <div class="text-center mt-8">
+                            <button class="toggle-article-btn font-semibold text-[#8A6F4A] hover:underline font-article">ย่อเนื้อหา</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Posts Section -->
+            <div class="mt-16">
+                <h2 class="text-3xl font-display font-semibold text-center mb-12">บทความอื่นๆ ที่น่าสนใจ</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Article Card 2 -->
+                    <div class="article-card bg-white rounded-lg overflow-hidden shadow-lg hover-card flex flex-col">
+                        <div class="summary-view p-6 flex flex-col flex-grow">
+                             <img src="assets/img/blog/blog6.jpg" alt="ถุงหอมวางคู่กับดอกไม้แห้ง" class="w-full h-56 object-cover mb-4 rounded-md">
+                            <h3 class="text-2xl font-display font-semibold mb-2">5 วิธีใช้ถุงหอมให้ฟุ้งนาน</h3>
+                            <p class="text-gray-600 mb-4 flex-grow">
+                                **ถุงหอม** เป็นไอเทมที่ช่วยเพิ่มความสดชื่นได้ทุกที่ ค้นพบเคล็ดลับง่ายๆ ที่จะช่วยยืดอายุความหอมให้ยาวนานยิ่งขึ้น...
+                            </p>
+                            <button class="toggle-article-btn font-semibold text-[#8A6F4A] hover:underline mt-auto text-left">อ่านเพิ่มเติม →</button>
+                        </div>
+                        <div class="full-article-view hidden p-6 article-content font-article">
+                            <p>เนื้อหาฉบับเต็มเกี่ยวกับ 5 วิธีใช้ถุงหอมให้ฟุ้งนาน...</p>
+                            <button class="toggle-article-btn font-semibold text-[#8A6F4A] hover:underline mt-4">ย่อเนื้อหา</button>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 3 -->
+                    <div class="article-card bg-white rounded-lg overflow-hidden shadow-lg hover-card flex flex-col">
+                        <div class="summary-view p-6 flex flex-col flex-grow">
+                            <img src="assets/img/blog/blog7.png" alt="กล่องของขวัญเทียนหอม" class="w-full h-56 object-cover mb-4 rounded-md">
+                            <h3 class="text-2xl font-display font-semibold mb-2">กลิ่นนี้เหมาะกับใคร?</h3>
+                            <p class="text-gray-600 mb-4 flex-grow">
+                                แนะนำการเลือกกลิ่น **เทียนหอม** ให้เข้ากับไลฟ์สไตล์และบุคลิกของผู้รับ รับรองว่าประทับใจแน่นอน...
+                            </p>
+                            <button class="toggle-article-btn font-semibold text-[#8A6F4A] hover:underline mt-auto text-left">อ่านเพิ่มเติม →</button>
+                        </div>
+                        <div class="full-article-view hidden p-6 article-content font-article">
+                            <p>เนื้อหาฉบับเต็มเกี่ยวกับ การเลือกกลิ่นให้เหมาะกับแต่ละบุคคล...</p>
+                            <button class="toggle-article-btn font-semibold text-[#8A6F4A] hover:underline mt-4">ย่อเนื้อหา</button>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 4 -->
+                    <div class="article-card bg-white rounded-lg overflow-hidden shadow-lg hover-card flex flex-col">
+                        <div class="summary-view p-6 flex flex-col flex-grow">
+                            <img src="assets/img/blog/blog8.jpg" alt="เกล็ดไขถั่วเหลือง" class="w-full h-56 object-cover mb-4 rounded-md">
+                            <h3 class="text-2xl font-display font-semibold mb-2">Soy Wax vs Paraffin Wax</h3>
+                            <p class="text-gray-600 mb-4 flex-grow">
+                                มาทำความรู้จักกับแว็กซ์ที่ใช้ทำ **เทียนหอม** เพื่อให้คุณเลือกซื้อสินค้าได้ตรงใจและปลอดภัย...
+                            </p>
+                            <button class="toggle-article-btn font-semibold text-[#8A6F4A] hover:underline mt-auto text-left">อ่านเพิ่มเติม →</button>
+                        </div>
+                        <div class="full-article-view hidden p-6 article-content font-article">
+                            <p>เนื้อหาฉบับเต็มเกี่ยวกับ Soy Wax vs Paraffin Wax...</p>
+                            <button class="toggle-article-btn font-semibold text-[#8A6F4A] hover:underline mt-4">ย่อเนื้อหา</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Section: ติดต่อเรา (Contact Us) - UPDATED -->
+        <section id="contact" class="section fade-in py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-display font-bold">ติดต่อเรา</h1>
+                    <p class="mt-4 text-lg text-gray-600">พร้อมสร้างสรรค์ความหอมที่เป็นเอกลักษณ์แล้วหรือยัง? ทีมงานของเราพร้อมให้คำแนะนำ</p>
+                </div>
+
+                <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+                    
+                    <div class="bg-[#FDFBF8] p-8 md:p-12 rounded-lg shadow-xl h-full flex flex-col justify-center">
+                        <h3 class="text-3xl font-display font-semibold mb-6">ช่องทางการติดต่อ</h3>
+                        <div class="space-y-5 text-gray-700">
+                            <!-- Email (Not clickable) -->
+                            <p class="flex items-center text-lg">
+                                <i data-feather="mail" class="w-6 h-6 mr-4 text-[#B99C6B]"></i>
+                                <span>candlelike@hotmail.co.th</span>
+                            </p>
+                            <!-- Phone (Clickable) -->
+                            <p class="flex items-center text-lg">
+                                <i data-feather="phone" class="w-6 h-6 mr-4 text-[#B99C6B]"></i>
+                                <a href="tel:0819100224" class="hover:text-[#B99C6B]">081-910-0224</a>
+                            </p>
+                            <!-- Line (Not clickable) -->
+                            <p class="flex items-center text-lg">
+                                <i data-feather="message-circle" class="w-6 h-6 mr-4 text-[#B99C6B]"></i>
+                                <span>Line: @candlelike</span>
+                            </p>
+                            <!-- Address -->
+                            <p class="flex items-start text-lg">
+                                <i data-feather="map-pin" class="w-6 h-6 mr-4 text-[#B99C6B] mt-1 flex-shrink-0"></i>
+                                <span>154/74 หมู่ออมไทยการ์เดนท์โฮม หมู่ 1 ถ.บรมราชชนนี ต.ขุนแก้ว อ.นครชัยศรี จ.นครปฐม 73120 <br><small>(*สำหรับการเยี่ยมชม กรุณานัดหมายล่วงหน้า)</small></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-[500px] md:h-full rounded-lg shadow-xl overflow-hidden">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d305155.65426222124!2d100.14557427490074!3d13.779329457768995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e2ea0555555555%3A0x30b194fb23a22464!2z4LmA4LiX4Li14Lii4LiZ4Lir4Lit4LihIENhbmRsZUxpa2U!5e1!3m2!1sth!2sth!4v1755072925775!5m2!1sth!2sth" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#e8e0d9] text-gray-700">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Column 1: About -->
+                <div>
+                    <a href="candlelike.html">
+                        <img src="assets/img/Home/logo file png.png" alt="CandleLike iDea Logo" class="h-12 mb-4" onerror="this.onerror=null;this.src='https://placehold.co/200x50/e8e0d9/4A4A4A?text=CandleLike';">
+                    </a>
+                    
+                    <p class="text-gray-600 text-sm">โรงงานผลิตเทียนหอมและถุงหอมครบวงจร <br>
+                        พร้อมสร้างสรรค์กลิ่นที่เป็นเอกลักษณ์เพื่อแบรนด์ของคุณ</p>
+                    
+                    <!-- Social Icons UPDATED -->
+                    <div class="mt-6 flex space-x-4 items-center">
+                        <a href="https://www.facebook.com/CandleLike/" class="text-gray-600 hover:text-[#8A6F4A]" aria-label="Facebook" target="_blank">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="https://line.me/ti/p/@candlelike" class="text-gray-600 hover:text-[#8A6F4A]" aria-label="Line" target="_blank">
+                            <!-- Using Font Awesome for Line icon -->
+                            <i class="fa-brands fa-line text-2xl"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@themoosescented" class="text-gray-600 hover:text-[#8A6F4A]" aria-label="YouTube" target="_blank">
+                            <i data-feather="youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Column 2: Quick Links -->
+            <div>
+                <h3 class="text-xl font-display font-semibold text-gray-800 mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="text-gray-600 hover:text-[#8A6F4A]">หน้าแรก</a></li>
+                    <li><a href="#services" class="text-gray-600 hover:text-[#8A6F4A]">บริการของเรา</a></li>
+                    <li><a href="#process" class="text-gray-600 hover:text-[#8A6F4A]">ขั้นตอนการสั่งผลิต</a></li>
+                    <li><a href="#about" class="text-gray-600 hover:text-[#8A6F4A]">เกี่ยวกับเรา</a></li>
+                    <li><a href="#portfolio" class="text-gray-600 hover:text-[#8A6F4A]">ผลงาน</a></li>
+                    <li><a href="#blog" class="text-gray-600 hover:text-[#8A6F4A]">บทความ</a></li>
+                    <li><a href="#contact" class="text-gray-600 hover:text-[#8A6F4A]">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+                <!-- Column 3: Business Hours -->
+                <div>
+                    <h4 class="text-xl font-display font-semibold text-gray-800 mb-4">Business Hours</h4>
+                    <ul style="list-style: none; padding: 0; line-height: 1.8;">
+                        <li> Mon – Fri: 09:00 AM – 05:00 PM</li>
+                    </ul>
+                </div>
+                <!-- Column 4: Contact Info -->
+                <div>
+                    <h3 class="text-xl font-display font-semibold text-gray-800 mb-4">Contact Info</h3>
+                    <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start">
+                            <i data-feather="map-pin" class="w-5 h-5 mr-3 mt-1 flex-shrink-0 text-[#8A6F4A]"></i>
+                            <span>
+                                154/74 หมู่ออมไทยการ์เดนท์โฮม หมู่ 1<br>
+                                ถ.บรมราชชนนี ต.ขุนแก้ว อ.นครชัยศรี จ.นครปฐม 73120
+                            </span>
+                        </li>
+                        <li class="flex items-center"><i data-feather="mail" class="w-5 h-5 mr-3 text-[#8A6F4A]"></i><span>candlelike@hotmail.co.th</span></li>
+                        <li class="flex items-center"><i data-feather="phone" class="w-5 h-5 mr-3 text-[#8A6F4A]"></i><span>081-910-0224</span></li>
+                        <li class="flex items-center">
+                            <i data-feather="message-circle" class="w-5 h-5 mr-3 text-[#8A6F4A]"></i>
+                            <span>Line: @candlelike</span> </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-300 pt-8 text-center text-gray-500">
+                <p>&copy; <span id="year"></span> CandleLike. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Feather Icons
+            feather.replace();
+
+            const navLinks = document.querySelectorAll('.nav-link, .nav-link-mobile, .btn-primary, .btn-secondary, footer a, a[href^="#"]');
+            const sections = document.querySelectorAll('.section');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Function to handle navigation
+            const navigateTo = (hash) => {
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                const targetSection = document.querySelector(hash);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    targetSection.classList.remove('fade-in');
+                    void targetSection.offsetWidth;
+                    targetSection.classList.add('fade-in');
+                }
+
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === hash) {
+                        link.classList.add('active');
+                    }
+                });
+
+                mobileMenu.classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                feather.replace();
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const hash = this.getAttribute('href');
+                    if (hash && hash.startsWith('#')) {
+                        e.preventDefault();
+                        navigateTo(hash);
+                        try {
+                           history.pushState(null, null, hash);
+                        } catch(err) {
+                           console.error("Failed to push state:", err);
+                        }
+                    }
+                });
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Services Tab functionality - CORRECTED
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const tabId = button.dataset.tab;
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                    // Re-run Feather Icons to render icons in the newly displayed tab
+                    feather.replace();
+                });
+            });
+
+            // Portfolio Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const filter = button.dataset.filter;
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.dataset.category === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // FAQ Accordion Script
+            function setupFaq(containerId) {
+                const faqContainer = document.getElementById(containerId);
+                if (!faqContainer) return;
+
+                faqContainer.addEventListener('click', function(e) {
+                    const question = e.target.closest('.faq-question');
+                    if (!question) return;
+
+                    const currentItem = question.closest('.faq-item');
+                    const currentAnswer = currentItem.querySelector('.faq-answer');
+                    const wasOpen = currentItem.classList.contains('open');
+
+                    // First, close all items
+                    const allItems = faqContainer.querySelectorAll('.faq-item');
+                    allItems.forEach(item => {
+                        if (item !== currentItem) {
+                           item.classList.remove('open');
+                           item.querySelector('.faq-answer').style.maxHeight = null;
+                        }
+                    });
+
+                    // If the clicked item was not already open, open it. Otherwise, close it.
+                    if (!wasOpen) {
+                        currentItem.classList.add('open');
+                        currentAnswer.style.maxHeight = currentAnswer.scrollHeight + 'px';
+                    } else {
+                        currentItem.classList.remove('open');
+                        currentAnswer.style.maxHeight = null;
+                    }
+                });
+            }
+            
+            setupFaq('faq-candle-container');
+            setupFaq('faq-sachet-container');
+
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const initialHash = window.location.hash || '#home';
+            navigateTo(initialHash);
+        });
+    </script>
+
+    
+    <script>
+    // รอให้หน้าเว็บโหลดเสร็จก่อน
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // --- โค้ดสำหรับปุ่ม "ถุงหอม" (ของเดิม) ---
+        const goToSachetsButton = document.getElementById('goToSachetsTab');
+        const sachetsTab = document.querySelector('button[data-tab="sachets"]');
+        if (goToSachetsButton && sachetsTab) {
+            goToSachetsButton.addEventListener('click', function() {
+                sachetsTab.click();
+            });
+        }
+        
+        // --- เพิ่มโค้ดสำหรับปุ่ม "เทียนหอม" ตรงนี้ ---
+        const goToCandlesButton = document.getElementById('goToCandlesTab');
+        const candlesTab = document.querySelector('button[data-tab="candles"]'); // ** แก้ไข data-tab เป็น "candles" **
+
+        if (goToCandlesButton && candlesTab) {
+            goToCandlesButton.addEventListener('click', function() {
+                candlesTab.click();
+            });
+        }
+
+    });
+</script>
+
+<!-- Add this script to your main script tag at the bottom of the page -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // --- START: Script for multiple expandable cards ---
+    const allCards = document.querySelectorAll('.expandable-card');
+
+    allCards.forEach(card => {
+        const toggleButton = card.querySelector('.toggle-details-btn');
+        const detailsContent = card.querySelector('.expandable-content');
+
+        if (toggleButton && detailsContent) {
+            toggleButton.addEventListener('click', function(event) {
+                event.stopPropagation(); // Prevent card click event when button is clicked
+
+                const isHidden = detailsContent.classList.contains('hidden');
+
+                // Close all other open cards first
+                allCards.forEach(otherCard => {
+                    if (otherCard !== card) {
+                        otherCard.querySelector('.expandable-content').classList.add('hidden');
+                        otherCard.querySelector('.toggle-details-btn').textContent = 'ดูรายละเอียด';
+                    }
+                });
+
+                // Toggle the current card
+                if (isHidden) {
+                    detailsContent.classList.remove('hidden');
+                    this.textContent = 'ซ่อนรายละเอียด';
+                    feather.replace(); // Re-render icons if any
+                } else {
+                    detailsContent.classList.add('hidden');
+                    this.textContent = 'ดูรายละเอียด';
+                }
+            });
+        }
+    });
+    // --- END: Script for multiple expandable cards ---
+
+    // ... (keep your other existing scripts like feather.replace(), navigation, etc.)
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ... (your existing main navigation script should be here)
+
+    // --- START: Script for toggling articles ---
+    const articleCards = document.querySelectorAll('.article-card');
+
+    articleCards.forEach(card => {
+        const toggleButtons = card.querySelectorAll('.toggle-article-btn');
+        const summaryView = card.querySelector('.summary-view');
+        const fullArticleView = card.querySelector('.full-article-view');
+
+        if (toggleButtons.length > 0 && summaryView && fullArticleView) {
+            toggleButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const isHidden = fullArticleView.classList.contains('hidden');
+
+                    // Close all other open cards first
+                    articleCards.forEach(otherCard => {
+                        if (otherCard !== card) {
+                            otherCard.querySelector('.summary-view').classList.remove('hidden');
+                            otherCard.querySelector('.full-article-view').classList.add('hidden');
+                        }
+                    });
+
+                    // Toggle the current card's visibility
+                    summaryView.classList.toggle('hidden');
+                    fullArticleView.classList.toggle('hidden');
+
+                    // Scroll to the top of the card if opening
+                    if (isHidden) {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        feather.replace(); // In case new icons are revealed
+                    }
+                });
+            });
+        }
+    });
+    // --- END: Script for toggling articles ---
+});
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+
+        // Data for different modal contents
+        const modalData = {
+            corporate: {
+                title: 'ตัวอย่างผลงานสำหรับองค์กร',
+                samples: [
+                    { src: 'assets/img/clients/corporate1.jpg', alt: 'ของขวัญปีใหม่สำหรับลูกค้า' },
+                    { src: 'assets/img/clients/corporate2.jpg', alt: 'เทียนหอมสำหรับโรงแรม' },
+                    { src: 'assets/img/clients/corporate3.jpg', alt: 'Scent Marketing' },
+                    { src: 'assets/img/clients/corporate4.jpg', alt: 'ของที่ระลึกงานเปิดตัว' },
+                    { src: 'assets/img/clients/corporate5.jpg', alt: 'ชุดของขวัญ VIP' },
+                    { src: 'assets/img/clients/corporate6.jpg', alt: 'เทียนหอมสำหรับสปา' }
+                ]
+            },
+            starters: {
+                title: 'ตัวอย่างผลงานสำหรับผู้เริ่มต้น',
+                samples: [
+                    { src: 'assets/img/clients/candlecom2.jpg', alt: 'เทียน Soy Wax ขนาดเล็ก' },
+                    { src: 'assets/img/clients/candlecom5.jpg', alt: 'ถุงหอมพร้อมป้ายแบรนด์' },
+                    { src: 'assets/img/clients/candlecom8.jpg', alt: 'เทียนกระปุกอลูมิเนียม' },
+                    { src: 'assets/img/clients/candlecom12.jpg', alt: 'ชุดทดลองกลิ่น' },
+                    { src: 'assets/img/clients/candlesc2.jpg', alt: 'เทียนแก้วใสสไตล์มินิมอล' },
+                    { src: 'assets/img/clients/candlest1.jpg', alt: 'ออกแบบฉลากสินค้า' }
+                ]
+            },
+            wedding: {
+                title: 'ตัวอย่างผลงานสำหรับของชำร่วยต่างๆ',
+                samples: [
+                    { src: 'assets/img/clients/weddingcandle1.jpg', alt: 'ของชำร่วยเทียนหอม' },
+                    { src: 'assets/img/clients/weddingcandle2.jpg', alt: 'ถุงหอมเป็นของรับไหว้' },
+                    { src: 'assets/img/clients/weddingcandle6.jpg', alt: 'เทียนหอมบนโต๊ะอาหาร' },
+                    { src: 'assets/img/clients/weddingcandle19.jpg', alt: 'ของขวัญเพื่อนเจ้าสาว' },
+                    { src: 'assets/img/clients/weddingcandle27.jpg', alt: 'กลิ่น Signature Scent ประจำงาน' },
+                    { src: 'assets/img/clients/weddingcandle30.jpg', alt: 'การ์ดขอบคุณพร้อมถุงหอม' }
+                ]
+            }
+        };
+
+        const openModalButtons = document.querySelectorAll('[data-modal-target]');
+        const modal = document.getElementById('samples-modal');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalButton = document.getElementById('modal-close-btn');
+        const modalTitle = document.getElementById('modal-title');
+        const modalGrid = document.getElementById('modal-grid');
+
+        const populateModal = (key) => {
+            const data = modalData[key];
+            if (!data) return;
+
+            // Set title
+            modalTitle.textContent = data.title;
+
+            // Clear and populate grid
+            modalGrid.innerHTML = '';
+            data.samples.forEach(sample => {
+                const itemHtml = `
+                    <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden group">
+                        <img src="${sample.src}" alt="${sample.alt}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                `;
+                modalGrid.insertAdjacentHTML('beforeend', itemHtml);
+            });
+        };
+
+        const openModal = (key) => {
+            populateModal(key);
+            modal.classList.remove('hidden');
+            modal.classList.remove('modal-leave-to');
+            modal.classList.add('modal-enter-from');
+            modalContent.classList.remove('modal-content-leave-to');
+            modalContent.classList.add('modal-content-enter-from');
+            requestAnimationFrame(() => {
+                modal.classList.add('modal-enter-to');
+                modalContent.classList.add('modal-content-enter-to');
+            });
+        };
+
+        const closeModal = () => {
+             modal.classList.remove('modal-enter-to');
+             modalContent.classList.remove('modal-content-enter-to');
+             modal.classList.add('modal-leave-to');
+             modalContent.classList.add('modal-content-leave-to');
+             setTimeout(() => {
+                modal.classList.add('hidden');
+             }, 300);
+        };
+
+        openModalButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const modalKey = button.dataset.modalTarget;
+                openModal(modalKey);
+            });
+        });
+
+        if(closeModalButton) closeModalButton.addEventListener('click', closeModal);
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
